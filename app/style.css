@@ -1,0 +1,235 @@
+/* Deal Radar — a Black Friday deal finder. Own design: ink-dark header,
+   warm paper background, amber price marks, green for new lows. */
+
+:root {
+  --ink: #1c1a17;
+  --paper: #f7f3ea;
+  --card: #fffdf7;
+  --line: #e2d9c6;
+  --muted: #6b6257;
+  --amber: #b45309;
+  --amber-bg: #fef3c7;
+  --green: #166534;
+  --green-bg: #dcfce7;
+  --red: #991b1b;
+  --blue: #1d4ed8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.45;
+}
+
+a { color: var(--blue); }
+a:visited { color: #5b21b6; }
+
+.masthead {
+  background: var(--ink);
+  color: #f7f3ea;
+  padding: 28px 16px 22px;
+}
+
+.masthead-inner { max-width: 1180px; margin: 0 auto; }
+
+.eyebrow {
+  margin: 0 0 6px;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: #fbbf24;
+  font-weight: 700;
+}
+
+.masthead h1 { margin: 0; font-size: 42px; line-height: 1.05; letter-spacing: -0.02em; }
+.masthead h1 a { color: inherit; text-decoration: none; }
+.tagline { margin: 8px 0 0; color: #d6cfc0; font-size: 16px; }
+
+main { max-width: 1180px; margin: 0 auto; padding: 0 16px 32px; }
+
+.count-line {
+  margin: 18px 0 12px;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: end;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 16px;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.search-field { flex: 2 1 220px; }
+
+.filter-field input,
+.filter-field select {
+  font: inherit;
+  font-size: 15px;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #c9bfa9;
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+
+.filter-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  padding-bottom: 8px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.verdict {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.verdict-low { background: var(--green-bg); color: var(--green); }
+.verdict-strong { background: var(--amber-bg); color: var(--amber); }
+.verdict-routine { background: #e7e5e4; color: #57534e; }
+
+.card-store { font-size: 13px; font-weight: 700; color: var(--muted); }
+
+.card-title { margin: 0; font-size: 18px; line-height: 1.25; }
+.card-title a { color: var(--ink); text-decoration: none; }
+.card-title a:hover { text-decoration: underline; }
+
+.card-blurb { margin: 0; font-size: 14px; color: #44403c; }
+
+.card-prices { display: flex; align-items: baseline; gap: 10px; }
+.sale { font-size: 26px; font-weight: 800; color: var(--red); }
+.usual { font-size: 15px; color: var(--muted); }
+.pct { font-size: 16px; font-weight: 800; color: var(--green); }
+
+.card-save { margin: 0; font-size: 14px; font-weight: 600; }
+.card-checked { margin: 0; font-size: 12px; color: var(--muted); }
+
+.card-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 6px; }
+
+.btn-store, .btn-detail {
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+.btn-store { background: var(--ink); color: #fff; }
+.btn-store:visited { color: #fff; }
+.btn-detail { border: 1px solid #c9bfa9; color: var(--ink); }
+
+.empty {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 24px;
+  font-size: 16px;
+}
+
+/* Deal detail page */
+.detail { max-width: 820px; margin: 0 auto; }
+.crumb { font-size: 14px; margin: 18px 0 8px; }
+.detail-head h2 { margin: 6px 0; font-size: 30px; line-height: 1.2; }
+.detail-blurb { font-size: 17px; color: #44403c; }
+
+.detail-prices {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+  margin: 16px 0;
+}
+
+.detail-prices .lbl { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.detail-prices .big { font-size: 24px; font-weight: 800; }
+.detail-prices .big.sale { color: var(--red); }
+.detail-prices .big.pct { color: var(--green); }
+
+.detail-actions { margin: 16px 0; }
+.big-btn { display: inline-block; font-size: 17px; padding: 12px 20px; }
+
+.detail-block {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin: 14px 0;
+}
+
+.detail-block h2 { margin: 0 0 8px; font-size: 18px; }
+.detail-block p { margin: 0; font-size: 15px; }
+
+.compare { width: 100%; border-collapse: collapse; font-size: 15px; }
+.compare th, .compare td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); }
+.compare tr.compare-this td { font-weight: 700; background: var(--amber-bg); }
+
+footer {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 16px 32px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (max-width: 640px) {
+  .masthead h1 { font-size: 32px; }
+  .detail-prices { grid-template-columns: repeat(2, 1fr); }
+  .detail-head h2 { font-size: 24px; }
+  .card-actions { flex-wrap: wrap; }
+  .filters { flex-direction: column; align-items: stretch; }
+  .search-field { flex: none; }
+}

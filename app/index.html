@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deal Radar — Black Friday 2026</title>
+<meta name="description" content="34 real Black Friday and Cyber Monday deals, each price-checked on 28 November 2026 at its store, with an honest verdict on whether it is really a deal.">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <p class="eyebrow">BLACK FRIDAY · CYBER MONDAY · 28 NOV 2026</p>
+    <h1><a href="#/">Deal Radar</a></h1>
+    <p class="tagline">Real deals, checked today at the store — with an honest verdict on each one.</p>
+  </div>
+</header>
+<main id="app">
+  <p id="count-line" class="count-line" aria-live="polite">Loading deals…</p>
+  <section id="list-view">
+    <form class="filters" id="filters" onsubmit="return false">
+      <label class="filter-field search-field">Search
+        <input id="search" type="search" placeholder="Try “airpods”, “OLED” or “vacuum”" autocomplete="off">
+      </label>
+      <label class="filter-field">Category
+        <select id="category"></select>
+      </label>
+      <label class="filter-field">Store
+        <select id="store"></select>
+      </label>
+      <label class="filter-field">At least
+        <select id="min-discount">
+          <option value="0">Any discount</option>
+          <option value="20">20% off</option>
+          <option value="30">30% off</option>
+          <option value="40">40% off</option>
+          <option value="50">50% off</option>
+        </select>
+      </label>
+      <label class="filter-field">Sort by
+        <select id="sort">
+          <option value="discount">Best discount</option>
+          <option value="saving">Biggest saving</option>
+          <option value="price">Lowest price</option>
+          <option value="name">Name A–Z</option>
+        </select>
+      </label>
+      <label class="filter-check"><input id="lows-only" type="checkbox"> New lows only</label>
+    </form>
+    <div id="grid" class="grid"></div>
+  </section>
+  <section id="detail-view" hidden>
+    <div id="detail-grid"></div>
+  </section>
+</main>
+<footer>
+  <p>Every price on this page was read at the named store or in the named deals source on 28 November 2026, and each deal shows when and where it was checked. Prices change fast on Black Friday — confirm the price on the store page before you pay. Sale ends with Cyber Monday, 30 November 2026.</p>
+  <p>Deal Radar is an independent deal finder. Store names belong to their owners; links go to the stores’ own product pages.</p>
+</footer>
+</body>
+</html>
